@@ -1,0 +1,304 @@
+  @import "tailwindcss";
+  @variant dark (&:where(.dark, .dark *));
+
+  /* Global styles */
+  html{
+    font-size:100%
+  }
+  html,
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--ember-bg);
+    color: var(--ember-text-primary);
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 500;
+    /* Slightly heavier default */
+  }
+
+  /* LOGIN CSS (Template 1) */
+  /* Update your existing :root block */
+:root {
+  --ember-peach: #FDE6D2;
+  --ember-orange: #F97316;
+  --ember-orange-hover: #FB923C; /* New */
+  --ember-yellow: #FACC15;       /* New (for the 'No Boring Talk' tag) */
+  --ember-yellow-pale: #FDE047;  /* New (for icons) */
+  --ember-border: #000000;       /* Changed from #fcfcfc to match your design */
+  --ember-shadow: #000000;
+  --ember-bg: #FFF7ED;
+  --ember-bg-alt: #FCE7D6;       /* New (for section backgrounds) */
+  --ember-text-primary: #000000;
+  --ember-text-muted: rgba(0, 0, 0, 0.6); /* New */
+}
+
+/* Update your existing .dark block */
+.dark {
+  --ember-peach: #292524;
+  --ember-bg: #1c1917;
+  --ember-bg-alt: #27272a; 
+  --ember-border: #44403c;
+  --ember-shadow: #000000;
+  --ember-orange: #ea580c;
+  --ember-orange-hover: #f97316;
+  --ember-text-primary: #ffffff;
+  --ember-text-muted: rgba(255, 255, 255, 0.6);
+}
+
+/* --- New Semantic Utility Classes --- */
+  .bg-ember-orange { 
+    background-color: var(--ember-orange); 
+  }
+
+  .text-ember-orange {
+    color: var(--ember-orange);
+  }
+
+  .border-ember-black {
+    border-color: var(--ember-border);
+  }
+
+  .bg-ember-main {
+    background-color: var(--ember-bg); 
+  }
+
+  .text-ember-main {
+    color: var(--ember-text-primary); 
+  }
+
+  .text-ember-muted {
+    color: var(--ember-text-muted); 
+  }
+
+  .serif-header {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -0.02em;
+  }
+
+  /* Force headers to use serif-header style or at least bold black */
+  h1,
+  h2,
+  h3,
+  .heavy-serif {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-style: italic;
+  }
+
+  .warmth-theme {
+    background-color: var(--ember-bg);
+  }
+
+  .tactile-border {
+    border: 3px solid var(--ember-border);
+  }
+
+  .tactile-shadow {
+    box-shadow: 4px 4px 0px 0px var(--ember-shadow);
+  }
+
+  .tactile-card {
+    /* background: var(--ember-peach); */
+    border: 3px solid var(--ember-border);
+    box-shadow: 6px 6px 0px 0px var(--ember-shadow);
+    transition: all 0.2s ease;
+  }
+
+    
+  .ltactile-card {
+    /* background: var(--ember-peach); */
+    border: 3px solid var(--ember-border);
+    box-shadow: 6px 6px 0px 0px var(--ember-shadow);
+    transition: all 0.2s ease;
+  }
+
+  .ltactile-card:hover {
+    transform: translate(-4px, -4px); /* Moves it up and left */
+    box-shadow: 10px 10px 0px 0px var(--ember-shadow); /* Makes shadow deeper as it lifts */
+  }
+
+  .tactile-button {
+    background: var(--ember-orange);
+    border: 3px solid var(--ember-border);
+    box-shadow: 4px 4px 0px 0px var(--ember-shadow);
+    color: white;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.1s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .tactile-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px var(--ember-shadow);
+    background: #FB923C;
+  }
+
+  .tactile-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px 0px var(--ember-shadow);
+  }
+
+  .tactile-input {
+    background: white;
+    border: 3px solid var(--ember-border);
+    padding: 10px 15px;
+    font-weight: 600;
+  }
+
+  .tactile-input:focus {
+    outline: none;
+    border-color: var(--ember-orange);
+  }
+
+  .message-bubble-sent {
+    background: var(--ember-orange);
+    border: 3px solid var(--ember-border);
+    box-shadow: 4px 4px 0px 0px var(--ember-shadow);
+    color: white;
+  }
+
+  .message-bubble-received {
+    background: white;
+    border: 3px solid var(--ember-border);
+    box-shadow: 4px 4px 0px 0px var(--ember-shadow);
+    color: var(--ember-border);
+  }
+
+  .chat-grid-bg {
+    background-image: radial-gradient(var(--ember-border) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: -10px -10px;
+    opacity: 0.1;
+  }
+
+  /* Pulse Animation for Online Status */
+  @keyframes online-pulse {
+    0% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    }
+
+    70% {
+      transform: scale(1);
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0);
+    }
+
+    100% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+  }
+
+  .online-pulse {
+    animation: online-pulse 2s infinite;
+  }
+
+  /* Aesthetic Dot Grid (Match Reference) */
+  .dot-grid {
+    background-image: radial-gradient(rgba(0, 0, 0, 0.2) 1.5px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .dark .dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.5px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Stable shadows */
+  .stable-shadow {
+    box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 0.1);
+  }
+
+  .dark .stable-shadow {
+    box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 0.3);
+  }
+
+
+  /* Theme specific overrides */
+
+  .dark .bg-white {
+    background-color: #292524 !important;
+  }
+
+  .dark .tactile-card {
+    background-color: #292524;
+    border-color: #44403c;
+  }
+
+  .dark .tactile-input {
+    background: #1c1917;
+    color: white;
+  }
+
+  .dark .message-bubble-received {
+    background: #27272a;
+    color: #f4f4f5;
+  }
+
+
+  /* Global Theme Transition */
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+  }
+
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    border-radius: 10px;
+  }
+
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: var(--ember-orange);
+  }
+
+  /* Theme Toggle Animation */
+  @keyframes theme-rotate {
+    from {
+      transform: rotate(0deg) scale(1);
+    }
+
+    to {
+      transform: rotate(360deg) scale(1.1);
+    }
+  }
+
+  .theme-toggle-animate {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .theme-toggle-animate:hover {
+    transform: rotate(15deg) scale(1.1);
+  }
+
+  .theme-toggle-animate:active {
+    transform: rotate(-15deg) scale(0.9);
+  }
