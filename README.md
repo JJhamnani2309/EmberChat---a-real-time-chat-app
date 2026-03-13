@@ -169,7 +169,6 @@ Chat_app/
 │   ├── tailwind.config.js
 │   ├── package.json
 │   └── .env
-├── stitch/                  # UI design references and screenshots
 └── README.md (you are here)
 ```
 
